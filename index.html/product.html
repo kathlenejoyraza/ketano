@@ -1,0 +1,179 @@
+<section id="products">
+    <h2>Our Menu</h2>
+    <div class="menu-board">
+        <div class="menu-category">
+            <h3>Hot Beverage &#9749 12oz</h3>
+            <ul>
+                <li>Cafe de Coco (₱160)</li>
+                <li>Americano (₱120)</li>
+                <li>Cafe Latte (₱170)</li>
+                <li>Cafe Mocha (₱170)</li>
+                <li>Cappuccino (₱165)</li>
+                <li>Chocolate (₱150)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Cold Beverage 120z &#127865;</h3>
+            <ul>
+                <li>Cafe de Coco (₱170)</li>
+                <li>Americano (₱135)</li>
+                <li>Cafe Latte (₱180)</li>
+                <li>Cafe Mocha (₱180)</li>
+                <li>Cappuccino (₱175)</li>
+                <li>Chocolate (₱160)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Milkshake &#129380 12oz</h3>
+            <ul>
+                <li>Strawberry (₱210)</li>
+                <li>Banana (₱210)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Soda Pop 🥫 12oz</h3>
+            <ul>
+                <li>Lychee (₱175)</li>
+                <li>Triple Peach (₱175)</li>
+                <li>Pomegranate (₱175)</li>
+                <li>Pink Guava (₱175)</li>
+                <li>Raspberry (₱175)</li>
+                <li>Honey Lemon Ginger (₱175)</li>
+                <li>Strawberry Apple (₱175)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Appetizers &#127790;</h3>
+            <ul>
+                <li>Nacho Con Carne (₱240)</li>
+                <li>Fresh Potato Cuts (₱150)</li>
+                <li>Cheese Stix (₱150)</li>
+                <li>Chix N’ Chips (₱210)</li>
+                <li>Fish N’ Chips (₱210)</li>
+                <li>Poppin’ Chix (₱180)</li>
+                <li>Onion Rings (₱180)</li>
+                <li>Dinamita Con Carne (₱180)</li>
+                <li>Stuffed Lobsterballs (₱195)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Pasta &#127837;</h3>
+            <ul>
+                <li>Meatballs Marinara (₱295)</li>
+                <li>Creamy Penne Pesto (₱245)</li>
+                <li>Spanish Sardines Pasta (₱245)</li>
+                <li>Baked Macaroni (₱255)</li>
+                <li>Tuna Casserole (₱255)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Panini 🥪 </h3>
+            <ul>
+                <li>Ham & Cheese (₱245)</li>
+                <li>Pesto Mozarella (₱245)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Cakes &#127856;</h3>
+            <ul>
+                <li>Red Velvet (₱225)</li>
+                <li>Carrot Cake (₱195)</li>
+                <li>Blueberry Cheese Cake (₱275)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Bars & Brownies &#127850;</h3>
+            <ul>
+                <li>Double Chocolate (₱120)</li>
+            </ul>
+        </div>
+        <div class="menu-category">
+            <h3>Sansrival 🧆</h3>
+            <ul>
+                <li>Pistachio (₱195)</li>
+            </ul>
+        </div>
+    </div>
+    <style>
+body {
+    font-family: 'Times New Roman', Times, serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #222;
+    background-image: url('bg.jpg');
+    background-size: cover;    
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: rgb(0, 0, 0);
+}
+.menu-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 32px;
+    margin-top: 32px;
+    padding: 24px;
+    border-radius: 16px;
+    margin: 40px auto; /* space around to float */
+    max-width: 1200px; /* narrower max width to keep focus */
+    transition: background-color 0.3s ease;
+}
+
+
+.menu-category {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    padding: 16px 18px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+}
+
+
+.menu-category h3 {
+    font-size: 1.2rem;
+    color: #1a2e4d;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+
+/* Menu items */
+.menu-category ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+.menu-category li {
+    font-size: 0.97rem;
+    padding: 5px 0;
+    border-bottom: none; /* remove dashed borders for cleaner look */
+    color: #34495e; /* a grayish-blue */
+    transition: color 0.3s ease;
+}
+
+
+.menu-category li:last-child {
+    border-bottom: none;
+}
+
+
+/* Hover effect to darken background and text */
+.menu-category:hover {
+    background: rgba(34, 47, 62, 0.9); /* darker semi-transparent blue */
+    color: #f0f0f0; /* light text on dark background */
+}
+
+
+.menu-category:hover h3,
+.menu-category:hover li {
+    color: #f0f0f0;
+}
+    </style>
+</section>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1" /> <!--used to control how your website is displayed on mobile devices-->
+    <title>Sky Deck SM Lucena City</title>
+    <link rel="stylesheet" href="styles.css" /> <!--it connects the webpage to the styles.css file-->
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>SkyDeck Cafe Lounge</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html" target="_blank" rel="noopener">Our Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="contactus.html" target="_blank" rel="noopener">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <!-- ito yung header or yung button para sa add to cart-->
+            <div class="cart-container">
+                <button id="cart-btn" title="View Cart">🛒 Cart <span id="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="section">
+            <h2>Ready to elevate your dining and chill-out experience?</h2>
+            <p>We warmly welcome you to <b>SkyDeck Cafe Lounge, </b> Lucena City's premier destination where the sky meets your craving for relaxation!
+                Step away from the city's hustle and ascend to our stunning rooftop haven, a secret garden in the clouds where memories are made.
+                As you take your first steps onto the deck, you'll immediately feel the fresh, open air and the irresistible pull of the panoramic view stretching out before you.
+                Forget your worries for a moment and allow our vibrant atmosphere to refresh your mind and spirit completely.
+                Our carefully crafted menu of food and drinks is here to perfectly complement the spectacular backdrop of the Lucena skyline.
+                We've set the stage for your perfect evening, whether it's an intimate date night or a fun, lively group gathering.
+                Get ready to capture some instagram-worthy sunset photos that will make all your friends jealous. </p>
+
+            <h2>Experience Lucena's Best View with Unforgettable Flavors! </h2>
+
+            <p>At SkyDeck Cafe Lounge, we don't just offer a view; we deliver a complete sensory experience that you won't find anywhere else.
+                Imagine the taste of a perfectly mixed cocktail as you watch the city lights begin to sparkle far below.
+                Feel the gentle evening breeze as you enjoy our delicious, freshly prepared dishes, a true culinary delight high above the streets.
+                We've perfected the blend of a relaxed café vibe with the excitement of a vibrant night lounge, offering live acoustic music on select nights to set a romantic mood.
+                This is the ultimate spot for unwinding after a long day or kicking off an epic weekend with your favorite people.
+                Don't wait for a special occasion—make today memorable by treating yourself to the best seat in Lucena.
+                We’ve meticulously prepared every detail, from the comfortable seating to the friendly service, to ensure your visit is nothing short of exceptional.
+                Your table with a view is waiting—dine in and experience the magic for yourself!
+            </p>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About Us</h2>
+            <p>Sky Deck is a premium rooftop destination in Lucena City, 
+              offering great food, special events, and stunning sunset views for families and friends.</p>
+        </section>
+    </main>
+    <aside id="cart-drawer" class="cart-drawer"> <!--ginagamit para maopen at close (js), 'class' for the appearance-->
+         <div class="cart-header">
+            <span>🛒 My Cart</span>
+            <button id="close-cart" aria-label="Close cart">&times;</button> <!--'&times' ay symbol as multiplication sa html it will be a symbol for our "close button"-->
+        </div>
+
+        <div class="tabs-scrollbar-wrapper" id="tabs-wrapper"></div> <!--sa js "createTabs()" -->
+
+        <div id="tab-content" class="tab-content"></div>
+        <div id="cart-items" class="cart-items"></div>
+
+        <div id="cart-footer" class="cart-footer">
+            <div id="cart-total">Total: ₱0</div>
+            <button id="buy-btn" disabled>Buy</button>
+        </div>
+
+        <div id="purchase-msg" class="purchase-msg" style="display:none;"></div>
+    </aside>
+
+    <footer>
+        <p>© 2025 Sky Deck SM Lucena City. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const menuData = {
+            "Hot Beverage": [
+                { name: "Cafe de Coco", price: 160 },
+                { name: "Americano", price: 120 },
+                { name: "Cafe Latte", price: 170 },
+                { name: "Cafe Mocha", price: 170 },
+                { name: "Cappuccino", price: 165 },
+                { name: "Chocolate", price: 150 },
+            ],
+            "Cold Beverage": [
+                { name: "Cafe de Coco", price: 170 },
+                { name: "Americano", price: 135 },
+                { name: "Cafe Latte", price: 180 },
+                { name: "Cafe Mocha", price: 180 },
+                { name: "Cappuccino", price: 175 },
+                { name: "Chocolate", price: 160 },
+            ],
+            "Milkshake": [
+                { name: "Strawberry", price: 210 },
+                { name: "Banana", price: 210 },
+            ],
+            "Soda Pop": [
+                { name: "Lychee", price: 175 },
+                { name: "Triple Peach", price: 175 },
+                { name: "Pomegranate", price: 175 },
+                { name: "Pink Guava", price: 175 },
+                { name: "Raspberry", price: 175 },
+                { name: "Honey Lemon Ginger", price: 175 },
+                { name: "Strawberry Apple", price: 175 },
+            ],
+            "Appetizers": [
+                { name: "Nacho Con Carne", price: 240 },
+                { name: "Fresh Potato Cuts", price: 150 },
+                { name: "Cheese Stix", price: 150 },
+                { name: "Chix N' Chips", price: 210 },
+                { name: "Fish N' Chips", price: 210 },
+                { name: "Poppin' Chix", price: 180 },
+                { name: "Onion Rings", price: 180 },
+                { name: "Dinamita Con Carne", price: 180 },
+                { name: "Stuffed Lobsterballs", price: 195 },
+            ],
+            "Pasta": [
+                { name: "Meatballs Marinara", price: 295 },
+                { name: "Creamy Penne Pesto", price: 245 },
+                { name: "Spanish Sardines Pasta", price: 245 },
+                { name: "Baked Macaroni", price: 255 },
+                { name: "Tuna Casserole", price: 255 },
+            ],
+            "Panini": [
+                { name: "Ham & Cheese", price: 245 },
+                { name: "Pesto Mozarella", price: 245 },
+            ],
+            "Cakes": [
+                { name: "Red Velvet", price: 225 },
+                { name: "Carrot Cake", price: 195 },
+                { name: "Blueberry Cheese Cake", price: 275 },
+            ],
+            "Bars & Brownies": [
+                { name: "Double Chocolate", price: 120 },
+            ],
+            "Sansrival": [
+                { name: "Pistachio", price: 195 },
+            ],
+        };
+
+        const STORAGE_KEY = 'skydeck_cart_v1';
+
+        let cart = loadCartFromStorage();
+
+        // ---------- Utilities ----------
+        function saveCartToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error('Failed to load cart', e);
+                return [];
+            }
+        }
+
+        function formatCurrency(num) {
+            return `₱${Number(num).toFixed(0)}`;
+        }
+
+        // ---------- Cart functions ----------
+        function updateCartCount() {
+            const count = cart.reduce((s, it) => s + (it.qty || 0), 0);
+            document.querySelectorAll('#cart-count').forEach(el => el.textContent = count);
+        }
+
+        function updateCartDrawer() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalDiv = document.getElementById('cart-total');
+            const buyBtn = document.getElementById('buy-btn');
+            const purchaseMsg = document.getElementById('purchase-msg');
+
+            if (!cartItemsDiv || !cartTotalDiv || !buyBtn) return;
+
+            purchaseMsg.style.display = 'none';
+
+            if (!cart.length) {
+                cartItemsDiv.innerHTML = '<em>Your cart is empty.</em>';
+                cartTotalDiv.textContent = '';
+                buyBtn.disabled = true;
+                updateCartCount();
+                saveCartToStorage();
+                return;
+            }
+
+            let html = '<ul>';
+            cart.forEach((item, idx) => {
+                html += `<li>
+                    <span>${item.name} <small>(${item.qty})</small></span>
+                    <span>${formatCurrency(item.price * item.qty)}</span>
+                    <div>
+                      <button class="cart-remove" data-idx="${idx}">Remove</button>
+                    </div>
+                  </li>`;
+            });
+            html += '</ul>';
+            cartItemsDiv.innerHTML = html;
+
+            const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+            cartTotalDiv.textContent = `Total: ${formatCurrency(total)}`;
+
+            buyBtn.disabled = false;
+            updateCartCount();
+            saveCartToStorage();
+        }
+
+        function addToCart(category, name) {
+            const itemSource = (menuData[category] || []).find(i => i.name === name);
+            if (!itemSource) return console.warn('Item not found', category, name);
+
+            const idx = cart.findIndex(x => x.name === name && x.category === category);
+            if (idx > -1) cart[idx].qty += 1;
+            else cart.push({ category, name, price: itemSource.price, qty: 1 });
+
+            updateCartDrawer();
+        }
+
+        // remove by index from the cart array
+        function removeFromCart(idx) {
+            if (idx < 0 || idx >= cart.length) return;
+            cart.splice(idx, 1);
+            updateCartDrawer();
+        }
+
+        function clearCartWithMessage() {
+            cart = [];
+            saveCartToStorage();
+            updateCartDrawer();
+            const msg = document.getElementById('purchase-msg');
+            if (msg) {
+                msg.textContent = 'Thank you for your purchase! Your order will be processed.';
+                msg.style.display = 'block';
+                setTimeout(() => { if (msg) msg.style.display = 'none'; }, 5000);
+            }
+        }
+
+        // ---------- Render UI: tabs & menu ----------
+        function createTabs(tabsContainerId = 'tabs-wrapper', contentId = 'tab-content') {
+            const tabsWrapper = document.getElementById(tabsContainerId);
+            const tabContent = document.getElementById(contentId);
+            if (!tabsWrapper || !tabContent) return;
+
+            tabsWrapper.innerHTML = ''; // clear
+            const categories = Object.keys(menuData);
+
+            categories.forEach((cat, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'tab-link';
+                if (i === 0) btn.classList.add('active');
+                btn.textContent = cat;
+                btn.dataset.category = cat;
+                btn.addEventListener('click', () => {
+                    tabsWrapper.querySelectorAll('.tab-link').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderTab(cat, contentId);
+                });
+                tabsWrapper.appendChild(btn);
+            });
+
+            // initial render of first category
+            if (categories.length) renderTab(categories[0], contentId);
+        }
+
+        function renderTab(category, contentId = 'tab-content') {
+            const container = document.getElementById(contentId);
+            if (!container) return;
+            const items = menuData[category] || [];
+            const html = items.map(it => `
+                <div class="tab-item">
+                    <strong>${it.name}</strong>
+                    <small>${formatCurrency(it.price)}</small>
+                    <div><button class="add-btn" data-category="${category}" data-name="${escapeHtml(it.name)}">Add</button></div>
+                </div>
+            `).join('');
+            container.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px">${html}</div>`;
+        }
+
+        // Escape helper for embedding names in dataset safely
+        function escapeHtml(str) {
+            return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        // Populate product page menu board
+        function populateMenuBoard() {
+            const board = document.getElementById('menu-board');
+            if (!board) return;
+            board.innerHTML = '';
+
+            Object.entries(menuData).forEach(([category, items]) => {
+                const catDiv = document.createElement('div');
+                catDiv.className = 'menu-category';
+                catDiv.innerHTML = `<h3>${category}</h3>`;
+                const ul = document.createElement('ul');
+
+                items.forEach(it => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<span>${it.name} <small>${formatCurrency(it.price)}</small></span>
+                                    <button class="add-btn" data-category="${category}" data-name="${escapeHtml(it.name)}">Add</button>`;
+                    ul.appendChild(li);
+                });
+
+                catDiv.appendChild(ul);
+                board.appendChild(catDiv);
+            });
+        }
+
+        // ---------- Events (delegation) ----------
+        document.addEventListener('click', (e) => {
+            const addBtn = e.target.closest('.add-btn');
+            if (addBtn) {
+                const cat = addBtn.dataset.category;
+                const name = addBtn.dataset.name;
+                addToCart(cat, name);
+                return;
+            }
+              // huhu nu purpose nito sheett??
+            const removeBtn = e.target.closest('.cart-remove');
+            if (removeBtn) {
+                const idx = Number(removeBtn.dataset.idx);
+                removeFromCart(idx);
+                return;
+            }
+
+            // para maclick or maopen yung cart malamang nugagawen
+            const cartOpenBtn = e.target.closest('#cart-btn');
+            if (cartOpenBtn) {
+                document.getElementById('cart-drawer').classList.add('open');
+                document.getElementById('drawer-backdrop').classList.add('active');
+                return;
+            }
+            // para maclcik yung 'x' tapos maclose yung cart pag di gumana malay ko
+            if (e.target.closest('#close-cart') || e.target.closest('.drawer-backdrop')) {
+                document.getElementById('cart-drawer').classList.remove('open');
+                document.getElementById('drawer-backdrop').classList.remove('active');
+                return;
+            }
+
+            // buy button
+            if (e.target.closest('#buy-btn')) {
+                if (cart.length === 0) return;
+                clearCartWithMessage();
+                return;
+            }
+        });
+
+        // Clicking backdrop should close
+        document.addEventListener('DOMContentLoaded', () => {
+            // initialize UI on page load
+            createTabs('tabs-wrapper', 'tab-content');
+            populateMenuBoard();
+            updateCartDrawer();
+
+            // Re-bind cart count on page (for header)
+            updateCartCount();
+
+            // Ensure cart drawer buttons existed on page
+            const backdrop = document.getElementById('drawer-backdrop');
+            if (backdrop) {
+                backdrop.addEventListener('click', () => {
+                    document.getElementById('cart-drawer').classList.remove('open');
+                    document.getElementById('drawer-backdrop').classList.remove('active');
+                });
+            }
+        });
+    </script>
+    </body>
+</html>
